@@ -37,6 +37,10 @@ def main() -> None:
     assert text.strip(), "review must not be only white space"
     target = out_dir / "entry.txt"
     target.write_text(text, encoding="utf-8")
+    # Read back and verify: a partial or failed write must fail loudly
+    # instead of silently leaving a truncated artifact for the scorer.
+    written = target.read_text(encoding="utf-8")
+    assert written == text, "written output does not match the review"
     print(f"wrote {target} ({len(text)} chars)")
 
 
